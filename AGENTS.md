@@ -2,6 +2,8 @@
 
 Lire README.md, PROJECT_STATE.md, docs/PROTOCOL.md et, selon la tâche, docs/ROADMAP.md et docs/DECISIONS.md. Git est la source de vérité. Les textes historiques sous docs/archive ne sont pas normatifs.
 
+Avant de modifier le dépôt, lire aussi l'[index du journal de conversation](docs/archive/README.md#journal-de-conversation). Conserver les rôles, les dates disponibles, les décisions successives et les lacunes. Expurger les informations privées avant toute publication.
+
 - Travailler exclusivement sur main. Ne créer aucune branche sans demande explicite ; le propriétaire gère la suppression des anciennes branches.
 - Respecter les modifications existantes. Vérifier HEAD avant édition et pousser sans force ; relire le commit distant.
 - Modèle imposé et immuable ; dérivés identifiés, reproductibles, séparés. Pas de substitution, de baisse silencieuse de qualité, de contexte, de batch ou de sampling.

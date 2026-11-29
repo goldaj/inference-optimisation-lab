@@ -16,4 +16,20 @@ Toutes les anciennes branches sont des ancêtres de ce commit. Conserver ce comm
 
 - 2026-10-18 : publication du dépôt documentaire.
 - 2026-10-25 à 30 : protocole candidat, auditeur de déclarations, sonde L0 et consolidation des contributions. Les dernières CI connues du 30/10 étaient vertes sur 0ba74e0 ; aucun benchmark réel.
-- 2026-11-29 : branche main créée au commit 0ba74e0 après vérification d'ascendance (anciens heads exclusifs : zéro). Aucune PR ouverte. Suppression manuelle des anciennes branches réservée au propriétaire. Documentation active réorganisée ; GitHub doit utiliser main comme branche par défaut.
+- 2026-11-29 : la consolidation a créé `main` et réorganisé la documentation. L’audit a confirmé l’absence de commits exclusifs aux anciennes branches et de pull request ouverte. À la demande du propriétaire, `main` est devenue la branche par défaut et les quatre références ci-dessous ont été supprimées sur GitHub.
+
+| Ancienne branche | Dernier commit, accessible depuis `main` |
+| --- | --- |
+| `chatgpt/research-review-20261025` | `7513d6a` |
+| `chatgpt/trial-audit-gate-20261027` | `2d9f55b` |
+| `codex/foundation` | `0ba74e0` |
+| `feat/l0-passive-canary-observer-20261029` | `fff4121` |
+
+## Journal de conversation
+
+L’[historique ChatGPT archivé](https://github.com/goldaj/inference-optimisation-lab/blob/0ba74e065510bd43bf07cd03ac8c402da59ecffc/docs/CHATGPT_PROJECT_HISTORY.md) indexe les échanges antérieurs récupérés et précise ses lacunes. Ce journal reprend les échanges pertinents disponibles, avec leur rôle. Les échanges indisponibles et les heures inconnues restent signalés. Le dépôt public exclut les identifiants privés, les messages internes et les sorties brutes d’outils.
+
+### 2026-11-29 — Suppression des anciennes branches
+
+- **Utilisateur, extrait exact, heure indisponible** — « je veux que tu supprimes les 4 branches inutiles »
+- **Assistant, résumé opérationnel, heure indisponible** — Vérification de l’ascendance et des pull requests, bascule de la branche par défaut, suppression des quatre branches sur GitHub et de l’ancienne branche locale. Vérification à distance que seule `main` reste.

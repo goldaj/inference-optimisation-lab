@@ -7,7 +7,7 @@ Mise à jour : 2026-11-29. Branche de travail : main.
 - Fondation scientifique, règles de sûreté, inventaire initial du PC et exemples de manifestes.
 - Sonde passive L0 (retard de réveil et temps CPU propre), export JSON optionnel.
 - Audit de cohérence déclarative A0/A1 et A/B/C/D, fixture synthétique rejetée, tests unitaires.
-- Consolidation Git : main descend du commit 0ba74e065510bd43bf07cd03ac8c402da59ecffc. Les quatre anciennes branches n'ont aucun commit exclusif. Suppression réservée au propriétaire. Basculer main comme branche par défaut dans GitHub si nécessaire.
+- Consolidation Git : `main` est l’unique branche locale et distante et la branche par défaut sur GitHub. Les quatre anciennes branches ont été supprimées à la demande du propriétaire après vérification que leurs commits sont dans l’ascendance de `main`.
 - Documentation active synthétisée ; anciennes versions conservées par commit dans docs/archive/README.md.
 
 ## À faire, dans l'ordre
