@@ -22,5 +22,6 @@ Les décisions originales complètes, datées, sont accessibles dans [l'archive]
 | ADR-017 | 2026-10-29 | Sonde L0 limitée au retard de réveil et au CPU du processus, intégrée ; pas d'essai physique confirmé. |
 | ADR-018 | 2026-11-29 | Une seule branche de travail main ; propriétaire responsable de la suppression des anciennes branches. |
 | ADR-019 | 2026-11-29 | Réduire les documents actifs aux sources normatives, archiver l'ancien corpus par commit ; aucune perte d'historique. |
+| ADR-020 | 2026-11-29 | Schéma d’audit v2 incompatible avec v1 : provenance et blocs déclarés, contrôles exacts, vérification séparée de fichiers et métriques. Les anciens formats restent dans Git ; jamais de promotion automatique des résultats. |
 
 Les seuils proposés et chiffres fictifs ne sont pas des décisions expérimentales. Les questions non résolues figurent dans PROJECT_STATE.md.

@@ -28,12 +28,17 @@
   "workload": {
     "prompt_suite": "REPLACE_ME",
     "prompt_suite_sha256": "REPLACE_ME",
-    "context_lengths": [512, 2048],
+    "context_lengths": [
+      512,
+      2048
+    ],
     "generated_tokens_per_request": 256,
-    "batch_sizes": [1],
+    "batch_sizes": [
+      1
+    ],
     "sampling": {
-      "temperature": 0.0,
-      "top_p": 1.0,
+      "temperature": 0,
+      "top_p": 1,
       "top_k": 0
     }
   },
@@ -93,5 +98,24 @@
     "thermal_guard_triggered",
     "fidelity_check_failed",
     "unexpected_write_outside_lab_detected"
-  ]
+  ],
+  "study_audit": {
+    "schema_version": 2,
+    "status": "candidate_not_frozen",
+    "host_sha256": "REPLACE_ME",
+    "observer_sha256": "REPLACE_ME",
+    "preflight_trace_sha256": "REPLACE_ME",
+    "preflight_window_seconds": "REPLACE_ME",
+    "fixed_window_seconds": "REPLACE_ME",
+    "planned_blocks": "REPLACE_ME",
+    "planned_preflight_blocks": "REPLACE_ME",
+    "min_blocks": "REPLACE_ME",
+    "minimum_gain_pct": "REPLACE_ME",
+    "minimum_improved_blocks": "REPLACE_ME",
+    "max_observer_p99_regression_pct": "REPLACE_ME",
+    "max_observer_cpu_pct": "REPLACE_ME",
+    "max_canary_p99_ms": "REPLACE_ME",
+    "max_canary_p99_regression_pct": "REPLACE_ME",
+    "statistical_analysis_plan": "REPLACE_ME"
+  }
 }

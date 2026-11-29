@@ -181,6 +181,8 @@ def _preflight(items: Any, p: dict[str, Any], problems: list[str]) -> dict[str, 
         inc = _ratio_change(a1["canary_p99_ms"], a0["canary_p99_ms"])
         if _exceeds(inc, p["max_observer_p99_regression_pct"]):
             problems.append(f"OBSERVER_SELF_INTERFERENCE:{block}")
+        if a0["observed_cpu_pct"] != 0:
+            problems.append(f"A0_OBSERVER_CPU_NONZERO:{block}")
         if a1["observed_cpu_pct"] > p["max_observer_cpu_pct"]:
             problems.append(f"OBSERVER_CPU_BUDGET_EXCEEDED:{block}")
     return grouped

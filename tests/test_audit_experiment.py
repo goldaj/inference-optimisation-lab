@@ -258,6 +258,11 @@ class AuditExperimentTests(unittest.TestCase):
         with self.assertRaises(InvalidStudy):
             audit_study(p)
 
+    def test_observer_cpu_in_absent_arm_is_contradictory(self):
+        p = study()
+        p["observer_preflight"][0]["observed_cpu_pct"] = 1
+        self.assertIn("A0_OBSERVER_CPU_NONZERO:block-1", problems(p))
+
 
 if __name__ == "__main__":
     unittest.main()

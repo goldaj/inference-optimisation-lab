@@ -31,7 +31,9 @@
     "minimum_free_vram_bytes": "REPLACE_ME",
     "maximum_gpu_temperature_c": "REPLACE_ME",
     "maximum_cpu_temperature_c": "REPLACE_ME",
-    "maximum_pause_latency_ms": "REPLACE_ME"
+    "maximum_pause_latency_ms": "REPLACE_ME",
+    "maximum_observer_process_cpu_over_wall_percent": "REPLACE_ME",
+    "maximum_observer_p99_regression_percent": "REPLACE_ME"
   },
   "privacy": {
     "capture_keystrokes": false,
