@@ -268,7 +268,7 @@ def audit_study(study: Any) -> dict[str, Any]:
             "block_id": block,
             "b_accepted_tokens": b["accepted_tokens"],
             "d_accepted_tokens": d["accepted_tokens"],
-            ""gain_pct": float(gain) if gain is not None else None,
+            "gain_pct": float(gain) if gain is not None else None,
             "c_violates_absolute_qos": c["canary_p99_ms"] > p["max_canary_p99_ms"],
             "c_violates_relative_qos": _exceeds(_ratio_change(c["canary_p99_ms"], a["canary_p99_ms"]), p["max_canary_p99_regression_pct"]),
             "c_stop_triggered": c["stop_triggered"],
