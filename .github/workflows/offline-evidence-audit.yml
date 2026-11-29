@@ -1,9 +1,10 @@
 name: Offline research evidence audit
 on:
   push:
-    branches: ["codex/foundation"]
+    branches: ["main"]
   pull_request:
-    branches: ["codex/foundation"]
+    branches: ["main"]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

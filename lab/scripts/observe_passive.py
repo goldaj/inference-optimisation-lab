@@ -24,10 +24,12 @@ class ProbeConfig:
     interval_ms: int = 50
 
     def validate(self) -> None:
-        if type(self.samples) is not int or not 2 <= self.samples <= 240:
-            raise ValueError("samples must be between 2 and 240")
+        if type(self.samples) is not int or not 2 <= self.samples <= 6000:
+            raise ValueError("samples must be between 2 and 6000")
         if type(self.interval_ms) is not int or not 10 <= self.interval_ms <= 2000:
             raise ValueError("interval_ms must be between 10 and 2000")
+        if self.samples * self.interval_ms > 600_000:
+            raise ValueError("requested probe duration exceeds 600 seconds")
 
 
 def percentile(samples: list[float], fraction: float) -> float:
@@ -35,7 +37,7 @@ def percentile(samples: list[float], fraction: float) -> float:
         raise ValueError("Invalid samples or percentile")
     ascending = sorted(samples)
     pos = math.ceil(fraction * len(ascending)) - 1
-    return round(ascending[max(0, pos)], 4)
+    return ascending[max(0, pos)]
 
 
 def summarize(values: list[float]) -> dict[str, float | int]:
@@ -43,11 +45,11 @@ def summarize(values: list[float]) -> dict[str, float | int]:
         raise ValueError("Expected nonempty finite nonnegative measurements")
     return {
         "count": len(values),
-        "mean": round(statistics.fmean(values), 4),
+        "mean": statistics.fmean(values),
         "p50": percentile(values, .5),
         "p95": percentile(values, .95),
         "p99": percentile(values, .99),
-        "max": round(max(values), 4),
+        "max": max(values),
     }
 
 
@@ -70,30 +72,43 @@ def measure(
         if deadline > now:
             sleeper((deadline-now)/1_000_000_000)
         wake = clock_ns()
-        delay_ms = max(0, (wake-deadline)/1_000_000)
+        if wake < now:
+            raise ValueError("Monotonic clock moved backwards")
+        delay_ns = max(0, wake-deadline)
+        delay_ms = delay_ns / 1_000_000
         entries.append({
             "sample": i,
             "scheduled_ms": round(i*config.interval_ms, 4),
-            "wake_delay_ms": round(delay_ms, 4),
+            "wake_delay_ms": delay_ms,
+            "wake_delay_ns": delay_ns,
+            "overdue_before_wait": now >= deadline,
+            "early_wakeup": wake < deadline,
         })
     end = clock_ns()
     cpu_end = cpu_ns()
     elapsed_s = (end-started)/1_000_000_000
-    cpu_s = max(0, (cpu_end-cpu_start)/1_000_000_000)
+    if cpu_end < cpu_start:
+        raise ValueError("Process CPU clock moved backwards")
+    cpu_s = (cpu_end-cpu_start)/1_000_000_000
     if elapsed_s <= 0:
         raise ValueError("Clock did not advance")
     delays = [e["wake_delay_ms"] for e in entries]
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "kind": "L0_scheduler_canary",
         "model_loaded": False,
         "inference_tokens_measured": False,
         "configuration": {"samples": config.samples, "interval_ms": config.interval_ms},
         "metrics": {
             "wake_delay_ms": summarize(delays),
-            "elapsed_s": round(elapsed_s, 4),
-            "observer_process_cpu_s": round(cpu_s, 4),
-            "observer_process_cpu_over_wall_percent": round(100*cpu_s/elapsed_s, 4),
+            "elapsed_s": elapsed_s,
+            "elapsed_ns": end-started,
+            "observer_process_cpu_ns": cpu_end-cpu_start,
+            "overdue_deadlines": sum(e["overdue_before_wait"] for e in entries),
+            "early_wakeups": sum(e["early_wakeup"] for e in entries),
+            "p99_tail_sample_warning": config.samples < 1000,
+            "observer_process_cpu_s": cpu_s,
+            "observer_process_cpu_over_wall_percent": 100*cpu_s/elapsed_s,
         },
         "samples": entries,
         "limitations": [
@@ -101,14 +116,16 @@ def measure(
             "Sleep scheduling jitter is not user-interface responsiveness",
             "Process CPU time is not whole-system utilization",
             "A production baseline requires repeated thermal and user-workload trials",
+            "Short probes are descriptive only; fewer than 1000 samples give sparse p99 tails",
+            "Overdue deadlines and early wakeups are flagged; inspect them before interpreting quantiles",
         ],
     }
 
 
-def write_under_lab(root: Path, relative: str, data: dict) -> Path:
+def resolve_report_path(root: Path, relative: str) -> Path:
     if not root.is_absolute() or not root.is_dir():
         raise ValueError("lab-root must be an existing absolute directory")
-    if not relative or Path(relative).is_absolute():
+    if not relative or Path(relative).is_absolute() or Path(relative).anchor or ":" in relative:
         raise ValueError("Report path must be relative")
     canonical = root.resolve()
     destination = (canonical / relative).resolve()
@@ -118,7 +135,12 @@ def write_under_lab(root: Path, relative: str, data: dict) -> Path:
         raise ValueError("Report already exists; originals are never overwritten")
     if not destination.parent.is_dir():
         raise ValueError("Create a dedicated results directory before running")
-    # x mode prevents overwrites, including a race with another process.
+    return destination
+
+
+def write_under_lab(root: Path, relative: str, data: dict) -> Path:
+    destination = resolve_report_path(root, relative)
+    # Exclusive creation; confinement assumes a trusted local root (no hostile symlink race).
     with destination.open("x", encoding="utf-8", newline="\n") as handle:
         json.dump(data, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
@@ -137,18 +159,21 @@ def cli(argv=None) -> int:
         config.validate()
         if args.report and args.lab_root is None:
             raise ValueError("Explicit --lab-root is required for disk export")
-        if args.report and (not args.lab_root.is_absolute() or
-                            not (args.lab_root / Path(args.report).parent).is_dir()):
-            raise ValueError("Output directory must already exist inside lab root")
+        if (args.report is None) != (args.lab_root is None):
+            raise ValueError("--report and --lab-root must be supplied together")
+        if args.report is not None:
+            resolve_report_path(args.lab_root, args.report)
+        started_utc = datetime.now(timezone.utc).isoformat()
         report = measure(config)
-        report["run_started_utc"] = datetime.now(timezone.utc).isoformat()
+        report["run_started_utc"] = started_utc
+        report["run_finished_utc"] = datetime.now(timezone.utc).isoformat()
         report["host"] = {
             "system": platform.system(),
             "release": platform.release(),
             "architecture": platform.machine(),
             "logical_cpus": os.cpu_count(),
         }
-        if args.report:
+        if args.report is not None:
             destination = write_under_lab(args.lab_root, args.report, report)
             print("Saved L0 report: " + str(destination), file=sys.stderr)
         print(json.dumps(report, ensure_ascii=False, indent=2))

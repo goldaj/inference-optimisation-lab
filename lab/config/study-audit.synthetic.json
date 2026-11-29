@@ -1,6 +1,6 @@
 {
   "protocol": {
-    "schema_version": 1,
+    "schema_version": 2,
     "experiment_id": "synthetic-demo-not-a-run",
     "protocol_status": "candidate_not_frozen",
     "origin": "synthetic",
@@ -17,32 +17,61 @@
     "max_canary_p99_regression_pct": 10,
     "max_observer_p99_regression_pct": 3,
     "fixed_window_seconds": 60,
-    "seed": 42
+    "seed": 42,
+    "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "preflight_trace_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "preflight_window_seconds": 60,
+    "max_observer_cpu_pct": 2,
+    "planned_blocks": [
+      "synthetic-1",
+      "synthetic-2"
+    ],
+    "planned_preflight_blocks": [
+      "synthetic-1",
+      "synthetic-2"
+    ]
   },
   "observer_preflight": [
     {
       "block_id": "synthetic-1",
       "condition": "A0",
       "canary_p99_ms": 95,
-      "observed_cpu_pct": 0
+      "observed_cpu_pct": 0,
+      "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "preflight_trace_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "duration_seconds": 60
     },
     {
       "block_id": "synthetic-1",
       "condition": "A1",
       "canary_p99_ms": 96,
-      "observed_cpu_pct": 1
+      "observed_cpu_pct": 1,
+      "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "preflight_trace_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "duration_seconds": 60
     },
     {
       "block_id": "synthetic-2",
       "condition": "A0",
       "canary_p99_ms": 95,
-      "observed_cpu_pct": 0
+      "observed_cpu_pct": 0,
+      "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "preflight_trace_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "duration_seconds": 60
     },
     {
       "block_id": "synthetic-2",
       "condition": "A1",
       "canary_p99_ms": 96,
-      "observed_cpu_pct": 1
+      "observed_cpu_pct": 1,
+      "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "preflight_trace_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "duration_seconds": 60
     }
   ],
   "runs": [
@@ -59,7 +88,9 @@
       "engine_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
       "tokenizer_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
       "prompt_suite_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
     },
     {
       "block_id": "synthetic-1",
@@ -74,7 +105,9 @@
       "engine_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
       "tokenizer_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
       "prompt_suite_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
     },
     {
       "block_id": "synthetic-1",
@@ -89,7 +122,9 @@
       "engine_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
       "tokenizer_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
       "prompt_suite_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
     },
     {
       "block_id": "synthetic-1",
@@ -104,7 +139,9 @@
       "engine_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
       "tokenizer_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
       "prompt_suite_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
     },
     {
       "block_id": "synthetic-2",
@@ -119,7 +156,9 @@
       "engine_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
       "tokenizer_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
       "prompt_suite_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
     },
     {
       "block_id": "synthetic-2",
@@ -134,7 +173,9 @@
       "engine_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
       "tokenizer_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
       "prompt_suite_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
     },
     {
       "block_id": "synthetic-2",
@@ -149,7 +190,9 @@
       "engine_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
       "tokenizer_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
       "prompt_suite_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
     },
     {
       "block_id": "synthetic-2",
@@ -164,7 +207,9 @@
       "engine_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
       "tokenizer_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
       "prompt_suite_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "trace_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "host_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "observer_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
     }
   ]
 }
