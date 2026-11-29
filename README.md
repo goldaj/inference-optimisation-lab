@@ -1,76 +1,35 @@
-# Laboratoire du superoptimiseur d’inférence intégrale
+# Laboratoire d’optimisation d’inférence
 
-Ce dépôt contient la documentation, les protocoles et, à terme, le code d’un système logiciel destiné à maximiser l’inférence d’un **modèle imposé** sur une **machine imposée**, en commençant par un mode compagnon non destructif.
+Recherche expérimentale : maximiser le nombre de tokens **validés** produits par un modèle imposé sur une machine imposée, sans modifier l'original ni dégrader l'usage de la machine au-delà d'un budget fixé. Premier objectif : un compagnon local non privilégié qui utilise les ressources disponibles et se suspend quand l'utilisateur en a besoin.
 
-Le mode compagnon utilise seulement la marge de ressources que le poste peut prêter sans dépasser un budget explicite de gêne pour l’utilisateur. Il doit ralentir, migrer ou se suspendre lorsque l’utilisateur reprend ces ressources.
+## État réel
 
-## État actuel
+- Deux outils Python autonomes : une sonde passive L0 de retard de réveil et de coût CPU propre ; un auditeur hors ligne de déclarations expérimentales.
+- Aucun moteur d'inférence, contrôleur adaptatif actif, oracle E1 ou benchmark A/B/C/D réel implémenté.
+- Aucun gain d'inférence ni absence de gêne démontré. Les données synthétiques et la CI ne sont pas des mesures sur la machine cible.
+- Poste initial inventorié : Windows 10, i5-6600K, 16 Gio RAM, GTX 1070 8 Gio. Le profil de 2026 est historique, à vérifier avant les essais.
+- Modèle, moteur, budget de gêne et protocole définitif à choisir avant l'inférence.
 
-- Phase : fondation scientifique et préparation du laboratoire.
-- Mode retenu : compagnon non privilégié et non destructif.
-- Premier poste : Windows 10, Intel Core i5-6600K, 16 Gio de RAM, NVIDIA GeForce GTX 1070 8 Gio.
-- Source distante publique (publication autorisée le 2026-10-18) : dépôt GitHub `goldaj/inference-companion-lab`.
-- Modèle de départ : pas encore choisi.
-- Moteur de référence : pas encore choisi.
-- Logiciels ajoutés au poste : GitHub CLI 2.99.0, uniquement pour l’authentification et la publication du dépôt.
-- Données volumineuses : `D:\InferenceCompanionLab`.
+## Démarrer
 
-Consulter [PROJECT_STATE.md](PROJECT_STATE.md) pour l’état opérationnel exact.
+Python 3.10+ ; bibliothèque standard uniquement. Depuis la racine :
 
-## Documents essentiels
-
-- [Rapport fondateur](docs/RAPPORT_FONDATEUR.md) — contexte complet, objectifs, limites, architecture, alertes et plan.
-- [Charte de recherche](docs/CHARTE_RECHERCHE.md) — invariants, fidélité, preuve et règles de mesure.
-- [Mode compagnon](docs/MODE_COMPAGNON.md) — définition du slack, qualité de service, contrôle et migration.
-- [Feuille de route](docs/ROADMAP.md) — phases, sous-étapes, livrables et critères de passage.
-- [Panel de personas](docs/PANEL_PERSONAS.md) — rôles contradictoires à mobiliser pendant la recherche.
-- [Sûreté et réversibilité](docs/SURETE.md) — limites d’autorité, protections et récupération.
-- [Décisions](docs/DECISIONS.md) — décisions architecturales déjà prises.
-- [Gouvernance documentaire](docs/GOUVERNANCE_DOCUMENTAIRE.md) — source de vérité, critères d’une tâche significative, validation, commit et push.
-- [Journal des travaux](docs/JOURNAL_TRAVAUX.md) — chronologie humaine des jalons, complétée par l’historique Git.
-- [Transfert de contexte](CONTEXT_TRANSFER.md) — résumé autonome destiné à une autre conversation.
-
-## Source de vérité
-
-Git est la source principale de la documentation, du code, des protocoles et des résultats synthétiques. Après chaque tâche significative, les documents concernés doivent être mis à jour dans le même travail, validés, commités, poussés vers le dépôt GitHub public et comparés à la branche distante.
-
-Une décision exprimée uniquement dans une conversation reste provisoire tant qu’elle n’est pas intégrée au dépôt. Les données lourdes de `D:\InferenceCompanionLab` restent hors Git ; elles sont reliées aux documents par des manifestes, versions, identifiants et hachages.
-
-## Structure du laboratoire
-
-Le dépôt Git et les données expérimentales sont volontairement séparés :
-
-```text
-<dépôt Git>
-├── docs/                    protocoles et décisions
-├── lab/                     configurations et outils de laboratoire
-├── PROJECT_STATE.md         état vivant du projet
-└── CONTEXT_TRANSFER.md      dossier de continuité conversationnelle
-
-D:\InferenceCompanionLab
-├── models/                  modèles originaux immuables
-├── derived/                 artefacts compilés et représentations spécialisées
-├── traces/                  télémétrie brute
-├── runs/                    répertoires isolés par expérience
-├── results/                 résultats volumineux
-├── exports/                 rapports exportés
-├── tmp/                     données jetables
-└── quarantine/              artefacts invalides ou suspects
+```sh
+python -m unittest discover -s tests -v
+python lab/scripts/observe_passive.py --samples 40 --interval-ms 100
+python lab/scripts/audit_experiment.py lab/config/study-audit.synthetic.json
 ```
 
-## Premier résultat scientifique recherché
+La sonde ne charge aucun modèle et n'écrit rien par défaut. L'exemple d'audit est fictif : son rejet avec le code de sortie 1 est attendu. Le meilleur verdict de l'auditeur est REVIEW_REQUIRED, jamais une certification.
 
-Comparer, sur une même trace d’activité :
+## Documents actifs
 
-1. poste sans inférence ;
-2. inférence statique conservatrice ;
-3. inférence statique agressive ;
-4. compagnon adaptatif élémentaire.
+- [État et prochaines étapes](PROJECT_STATE.md)
+- [Protocole scientifique et sûreté](docs/PROTOCOL.md)
+- [Architecture et feuille de route](docs/ROADMAP.md)
+- [Décisions durables](docs/DECISIONS.md)
+- [Historique et archives](docs/archive/README.md)
+- [Consignes de contribution](AGENTS.md)
+- [Guide du laboratoire](lab/README.md)
 
-Le compagnon doit produire davantage de tokens validés que le profil statique conservateur tout en respectant le même budget d’interférence utilisateur et en évitant les dégradations du profil agressif.
-
-Le premier code sera donc un **observateur passif**, pas un nouvel engine ni un optimiseur de modèle.
-
-## Instrument L0 opérationnel (2026-10-29)
-
-Premier canari non privilégié dans `lab/scripts/observe_passive.py`, qui mesure les retards de réveil et la charge du processus de mesure sans modèle ni modification système. Lancement : `python lab/scripts/observe_passive.py` ; guide [docs/OBSERVATEUR_L0.md](docs/OBSERVATEUR_L0.md). Les essais réels sur la machine cible et le protocole E1 restent à faire.
+La branche unique de travail est **main**. Les données lourdes et personnelles restent hors Git ; voir le guide du laboratoire.

@@ -1,72 +1,14 @@
-# Laboratoire opérationnel
+# Laboratoire
 
-Ce répertoire versionné contient les conventions, manifestes et scripts légers du laboratoire. Les données volumineuses et les résultats bruts vivent hors Git dans :
+Python 3.10+ ; aucune dépendance externe pour les outils actuels.
 
-```text
-D:\InferenceCompanionLab
-```
+- scripts/observe_passive.py : sonde L0, sans modèle. Par défaut JSON sur stdout. Ex. `python lab/scripts/observe_passive.py --samples 40 --interval-ms 100`. Export explicite : `--lab-root D:/InferenceCompanionLab --report results/L0_01.json` (dossier existant, pas d'écrasement).
+- scripts/audit_experiment.py : contrôle hors ligne des agrégats déclarés ; `python lab/scripts/audit_experiment.py lab/config/study-audit.synthetic.json`. Codes 0 REVIEW_REQUIRED (pas un succès), 1 NOT_ADMISSIBLE, 2 INVALID_INPUT.
+- config/ : manifestes candidats non exécutables et exemple synthétique ; valeurs REPLACE_ME à résoudre et figer avant expérimentation réelle.
+- machine/initial-host.json et .md : inventaire historique, pas mesure courante.
+- INSTALLATIONS.md : journal historique des installations sur le poste.
+- experiments/ et results/ : conventions et résumés non sensibles uniquement.
 
-## Séparation des responsabilités
+Données lourdes hors Git dans D:/InferenceCompanionLab : models (originaux), derived, traces, runs, results, exports, tmp, quarantine. Run isolé avec ID unique, manifest.json, environment.json, events.jsonl, metrics.jsonl, summary.json ; statut final et raison d'arrêt obligatoires. Les artefacts sont reliés aux hashes du modèle, moteur, tokenizer, traces, protocole, hôte et commit. Ne pas publier de secrets, données privées ou poids.
 
-| Emplacement | Contenu | Versionné |
-| --- | --- | --- |
-| dépôt Git | spécifications, code, exemples de configuration, petits rapports synthétiques | oui |
-| `D:\InferenceCompanionLab\models` | modèles originaux, immuables logiquement | non |
-| `D:\InferenceCompanionLab\derived` | représentations et plans dérivés | non |
-| `D:\InferenceCompanionLab\traces` | traces d’activité synthétiques ou consenties | non |
-| `D:\InferenceCompanionLab\runs` | manifestes et journaux de chaque exécution | non |
-| `D:\InferenceCompanionLab\results` | mesures brutes et agrégats volumineux | non |
-| `D:\InferenceCompanionLab\exports` | paquets de résultats à partager | non |
-| `D:\InferenceCompanionLab\tmp` | temporaires recréables | non |
-| `D:\InferenceCompanionLab\quarantine` | artefacts du laboratoire suspects ou invalides | non |
-
-Le dépôt ne doit contenir ni poids de modèles, ni secrets, ni gros dumps matériels, ni contenu personnel capturé.
-
-## Convention de run
-
-Un run reçoit un identifiant du type :
-
-```text
-20260903T143000Z__exp-0001__scenario-a__rep-01
-```
-
-Son dossier doit contenir au minimum :
-
-```text
-manifest.json
-environment.json
-events.jsonl
-metrics.jsonl
-summary.json
-```
-
-Un run est incomplet tant que le manifeste, le statut final et la raison d’arrêt ne sont pas enregistrés.
-
-## Provenance minimale
-
-Chaque artefact dérivé doit être relié à :
-
-- un hachage du modèle source ;
-- la version du tokenizer et du format ;
-- la version du moteur et du compilateur ;
-- le descripteur de la machine ;
-- la transformation et ses paramètres ;
-- le niveau de fidélité vérifié ;
-- les tests passés ou échoués.
-
-Chaque résultat doit pouvoir être invalidé indépendamment sans effacer l’historique scientifique.
-
-## Première expérience
-
-La première étude compare :
-
-- **A** : utilisateur seul, aucune inférence ;
-- **B** : inférence à quota statique conservateur ;
-- **C** : inférence à quota statique agressif ;
-- **D** : politique adaptative simple avec pause et hystérésis.
-
-Avant cela, l’observateur doit produire une baseline passive et son propre coût de mesure.
-
-## État initial
-
-Le laboratoire a été créé sans installation logicielle et sans modification persistante du poste. Le journal correspondant se trouve dans `INSTALLATIONS.md`.
+Les mesures L0 portent sur le réveil d'un processus et son temps CPU, pas sur la QoS utilisateur, la charge globale ou les tokens. Répéter les mesures sur le poste cible avant toute interprétation ; la CI n'est pas cette machine. Voir [protocole](../docs/PROTOCOL.md).
