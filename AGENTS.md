@@ -19,3 +19,9 @@ Ne pas prétendre avoir exécuté un essai Windows, GPU, un oracle ou une mesure
 ## Socle commun des agents
 
 Lorsque le référentiel privé du propriétaire est accessible via un accès autorisé ou une installation locale, charger ses instructions et les skills pertinents à une révision approuvée. Les règles locales, autorisations, branches et validations restent prioritaires. Signaler les accès manquants et ne pas publier de contenu privé. Cette intégration ne constitue pas une autorisation de déploiement, d'opération financière ou d'expérimentation.
+
+
+## GOLD-R&D — cadre scientifique commun
+
+Appliquer GOLD-R&D en complément du protocole existant, notamment benchmarking, research-protocol, statistical-analysis et independent-replication. Préserver E0–E3, budgets de gêne, traces réservées et restrictions de sûreté.
+Les règles scientifiques locales priment ; signaler tout accès indisponible au référentiel privé. Cette intégration documentaire n'autorise aucune nouvelle expérience.
