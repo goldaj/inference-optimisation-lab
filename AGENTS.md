@@ -14,3 +14,8 @@ Avant de modifier le dépôt, lire aussi l'[index du journal de conversation](do
 - Ne publier ni poids de modèle, ni secrets, ni traces privées, ni journaux volumineux. Isoler les runs hors dépôt. Une expérience stoppée ou invalide doit garder son statut et sa raison d'arrêt.
 
 Ne pas prétendre avoir exécuté un essai Windows, GPU, un oracle ou une mesure utilisateur sans preuve. Les documents de passation sont remplacés par PROJECT_STATE.md.
+
+
+## Socle commun des agents
+
+Lorsque le référentiel privé du propriétaire est accessible via un accès autorisé ou une installation locale, charger ses instructions et les skills pertinents à une révision approuvée. Les règles locales, autorisations, branches et validations restent prioritaires. Signaler les accès manquants et ne pas publier de contenu privé. Cette intégration ne constitue pas une autorisation de déploiement, d'opération financière ou d'expérimentation.
