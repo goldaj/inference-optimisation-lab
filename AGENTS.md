@@ -25,3 +25,7 @@ Lorsque le référentiel privé du propriétaire est accessible via un accès au
 
 Appliquer GOLD-R&D en complément du protocole existant, notamment benchmarking, research-protocol, statistical-analysis et independent-replication. Préserver E0–E3, budgets de gêne, traces réservées et restrictions de sûreté.
 Les règles scientifiques locales priment ; signaler tout accès indisponible au référentiel privé. Cette intégration documentaire n'autorise aucune nouvelle expérience.
+
+## Contrôle facultatif · Comparer les latences et préfixes enregistrés
+
+Lire [le journal](docs/archive/README.md) et [le guide de reproduction](PROJECT_TOOLKIT.md). Conserver le témoin local autonome et vérifier la parité avant de modifier la révision du toolkit.

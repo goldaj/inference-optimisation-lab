@@ -40,3 +40,11 @@ L’[historique ChatGPT archivé](https://github.com/goldaj/inference-optimisati
 
 - **Utilisateur, résumé fidèle** : une seule branche de travail main ; simplifier ou réécrire la documentation et assainir tout le dépôt ; le propriétaire se charge de la suppression des anciennes branches.
 - **Assistant, résumé** : refonte des sources actives avec conservation par commit ; renforcement des instruments et des tests ; aucune activation d’inférence réelle. Les choix expérimentaux restent ouverts.
+
+### 2026-12-26 — Comparer les latences et préfixes enregistrés
+
+Date de séance, heures individuelles non disponibles. Résumés limités à ce dépôt, hors échanges privés, identifiants et sorties brutes.
+
+- **Utilisateur** (résumé) — Vérifier l’existant, avancer dépôt par dépôt, tester la parité et documenter la reprise. Étendre ensuite la passe et fusionner les intégrations contrôlées.
+- **Assistant** (résumé) — Quatre cas de latence et cinq cas de préfixes sur données neutres. Les 45 tests historiques sont conservés. Le dossier fictif reste non admissible. [Protocole, limites et retour arrière](../../PROJECT_TOOLKIT.md).
+- **Utilisateur** (verbatim) — « Rester sur main et pousser après contrôles locaux »

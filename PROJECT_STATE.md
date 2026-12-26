@@ -27,3 +27,7 @@ Mise à jour : 2026-11-29. Branche de travail : main.
 Modèle et moteur ; choix final de fidélité E1 ; CPU seul ou GPU ; canaris de réactivité et budget de gêne ; seuil CPU de la sonde ; longueur de fenêtres et taille des blocs ; méthode statistique et gestion des traces ; amortissement des coûts de chargement, compilation et migration.
 
 Aucun modèle ni moteur choisi, aucune mesure d'inférence et aucun changement sur le PC pendant l'assainissement. Les configurations exemple ne sont pas des autorisations d'exécution. Ne pas démarrer une allocation active avant M1/M2 et l'accord du propriétaire.
+
+## 2026-12-26 — Vérification hors ligne
+
+[Comparaison facultative des métriques stockées](PROJECT_TOOLKIT.md) sur données synthétiques. Le protocole et les étapes expérimentales restent inchangés. Aucun résultat de performance supplémentaire.
