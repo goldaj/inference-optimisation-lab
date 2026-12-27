@@ -33,3 +33,7 @@ La sonde ne charge aucun modèle et n'écrit rien par défaut. L'exemple d'audit
 - [Guide du laboratoire](lab/README.md)
 
 La branche unique de travail est **main**. Les données lourdes et personnelles restent hors Git ; voir le guide du laboratoire.
+
+## Licence
+
+Les outils, protocoles et rapports originaux de goldaj sont sous [licence MIT](LICENSE). Les modèles, poids, jeux de données et bibliothèques de tiers conservent leurs propres conditions d’utilisation et de redistribution.
